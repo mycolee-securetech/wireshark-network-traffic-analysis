@@ -87,3 +87,50 @@ This screenshot shows the captured SSDP packet, including its network addresses 
 
 Exercises 1 and 2 completed. Further practical exercises and findings will be added as the project progresses.
 
+## Exercise 3: DNS Traffic Analysis
+
+### Objective
+To understand how the Domain Name System (DNS) translates domain names into IP addresses and to identify DNS queries and responses using Wireshark.
+
+### Tools Used
+- Kali Linux
+- Wireshark 4.6.6
+- `nslookup` command
+
+### Practical Steps
+1. Started a packet capture on the `eth1` network interface.
+2. Opened the Kali Linux terminal.
+3. Ran the command `nslookup example.com` to generate a DNS lookup.
+4. Applied the Wireshark display filter `dns` to show DNS packets.
+5. Selected a DNS query packet and identified the requested domain name.
+6. Selected the corresponding DNS response and examined its answer records.
+
+### Findings and Observations
+
+| Item | Observation |
+|---|---|
+| Domain queried | `example.com` |
+| DNS server | `10.246.95.219` |
+| DNS port | `53` |
+| DNS query | Standard query |
+| DNS response | Standard query response |
+| Answer records | 1 |
+| IPv4 address returned | `172.66.147.243` |
+
+The `nslookup` command also returned IPv6 addresses for `example.com`.
+
+### What I Learned
+- DNS stands for Domain Name System.
+- DNS translates human-readable domain names into IP addresses.
+- Port 53 is the standard DNS port.
+- A DNS query is a request for domain information.
+- A DNS response contains the information returned by the DNS server.
+- Wireshark can capture and display DNS traffic for network analysis.
+
+### Screenshot Evidence
+
+![DNS Traffic Analysis](screenshots/wireshark-dns-traffic-analysis.png)
+
+### Exercise Status
+Completed — DNS query and response successfully captured and analysed using Wireshark.
+
