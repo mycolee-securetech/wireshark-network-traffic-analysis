@@ -134,3 +134,61 @@ The `nslookup` command also returned IPv6 addresses for `example.com`.
 ### Exercise Status
 Completed — DNS query and response successfully captured and analysed using Wireshark.
 
+## Exercise 4: TCP Traffic Analysis
+
+### Objective
+To understand how Transmission Control Protocol (TCP) works, identify TCP ports, and observe how computers establish network connections.
+
+### Tools Used
+- Kali Linux
+- Wireshark 4.6.6
+- `curl` command
+- `example.com`
+
+### Practical Steps
+1. Started a fresh packet capture on the `eth1` network interface.
+2. Generated HTTPS traffic using the command `curl https://example.com`.
+3. Applied the Wireshark display filter `tcp` to display TCP packets.
+4. Selected a TCP packet and expanded the Transmission Control Protocol section.
+5. Examined the source port and destination port.
+6. Used TCP flag filters to identify the three-way handshake stages.
+
+### Findings and Observations
+
+| Item | Observation |
+|---|---|
+| Source port | 443 |
+| Destination port | 57506 |
+| Source port purpose | HTTPS server communication |
+| Destination port purpose | Temporary client port |
+| First handshake stage | SYN |
+| Second handshake stage | SYN-ACK |
+| Third handshake stage | ACK |
+
+The selected packet showed source port 443 and destination port 57506, indicating traffic travelling from the HTTPS server towards the Kali machine.
+
+### Understanding the TCP Three-Way Handshake
+
+TCP establishes a connection using three stages:
+
+1. **SYN:** The client requests a connection.
+2. **SYN-ACK:** The server acknowledges the request and responds.
+3. **ACK:** The client acknowledges the server's response.
+
+After these stages, the TCP connection is established.
+
+### What I Learned
+- TCP stands for Transmission Control Protocol.
+- TCP helps computers communicate reliably.
+- Port 443 is commonly used for HTTPS traffic.
+- Temporary client ports help identify individual network connections.
+- TCP flags help Wireshark users understand connection establishment.
+- The SYN, SYN-ACK and ACK packets form the TCP three-way handshake.
+
+### Screenshot Evidence
+
+![TCP Three-Way Handshake](screenshots/wireshark-tcp-three-way-handshake.png)
+
+### Exercise Status
+Completed — TCP traffic captured and analysed, including identification of TCP ports and the three-way handshake.
+
