@@ -192,3 +192,57 @@ After these stages, the TCP connection is established.
 ### Exercise Status
 Completed — TCP traffic captured and analysed, including identification of TCP ports and the three-way handshake.
 
+## Exercise 5: HTTP and HTTPS Traffic Analysis
+
+### Objective
+To understand the difference between HTTP and HTTPS, observe encrypted web traffic, and examine the TLS handshake using Wireshark.
+
+### Tools Used
+- Kali Linux
+- Wireshark 4.6.6
+- `curl` command
+- `example.com`
+
+### Practical Steps
+1. Started a fresh packet capture on the `eth1` network interface.
+2. Generated HTTPS traffic using `curl https://example.com`.
+3. Applied the Wireshark display filter `tls` to identify TLS packets.
+4. Examined TLS 1.3 traffic.
+5. Identified the Client Hello and Server Hello handshake messages.
+6. Inspected the Server Name Indication (SNI) in the Client Hello message.
+
+### Findings and Observations
+
+| Item | Observation |
+|---|---|
+| Website contacted | `example.com` |
+| Website protocol | HTTPS |
+| Security protocol | TLS |
+| TLS version observed | TLS 1.3 |
+| Client handshake message | Client Hello |
+| Server handshake message | Server Hello |
+| Server Name Indication | `example.com` |
+
+### Understanding HTTP and HTTPS
+
+- **HTTP:** Transfers website information without providing transport encryption by itself.
+- **HTTPS:** Uses TLS to encrypt communication between a browser or client and a website.
+- **TLS:** Transport Layer Security, a protocol that helps protect information exchanged over a network.
+- **Client Hello:** The client begins the TLS handshake and proposes security settings.
+- **Server Hello:** The server responds and selects security settings.
+- **SNI:** Server Name Indication, an extension that can reveal the hostname the client is trying to contact.
+
+### What I Learned
+- HTTPS protects website communication using encryption.
+- TLS 1.3 is a modern version of the TLS security protocol.
+- Wireshark can identify TLS handshake messages.
+- Some connection metadata, such as a hostname in SNI, may remain visible even when website content is encrypted.
+- Seeing TLS packets does not mean the encrypted website content can be read.
+
+### Screenshot Evidence
+
+![HTTPS TLS Analysis](screenshots/wireshark-https-tls-analysis.png)
+
+### Exercise Status
+Completed — HTTPS traffic captured and analysed, including TLS 1.3, Client Hello, Server Hello and SNI.
+
