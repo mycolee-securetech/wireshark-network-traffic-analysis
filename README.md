@@ -295,3 +295,51 @@ The successful Echo Replies showed that Kali Linux could communicate with Metasp
 ### Exercise Status
 Completed — ICMP Echo Requests and Echo Replies captured and analysed using Wireshark.
 
+## Exercise 7: ARP Traffic Analysis
+
+### Objective
+To understand how devices use the Address Resolution Protocol (ARP) to discover the MAC address associated with an IP address on a local network.
+
+### Tools Used
+- Kali Linux
+- Wireshark 4.6.6
+- Metasploitable 2 virtual machine
+- `ping` command
+
+### Practical Steps
+1. Started a packet capture on Kali Linux's `eth0` interface.
+2. Confirmed that Kali's IP address was `192.168.56.105`.
+3. Confirmed that Metasploitable 2's IP address was `192.168.56.104`.
+4. Applied the Wireshark display filter `arp`.
+5. Cleared the neighbour-cache entry for Metasploitable 2.
+6. Sent a ping request to generate fresh ARP traffic.
+7. Captured and examined the ARP Request and ARP Reply packets.
+
+### Findings and Observations
+
+| Field | ARP Request | ARP Reply |
+|---|---|---|
+| Opcode | 1 (Request) | 2 (Reply) |
+| Sender IP | 192.168.56.105 | 192.168.56.104 |
+| Sender MAC | 08:00:27:23:9b:b2 | 08:00:27:67:80:04 |
+
+The ARP Request showed that Kali was asking for the MAC address associated with `192.168.56.104`.
+
+Metasploitable 2 responded with its MAC address: `08:00:27:67:80:04`.
+
+### What I Learned
+- ARP stands for Address Resolution Protocol.
+- ARP helps devices discover the MAC addresses associated with IPv4 addresses on a local network.
+- Opcode 1 represents an ARP Request.
+- Opcode 2 represents an ARP Reply.
+- An ARP Request asks which device owns a particular IP address.
+- An ARP Reply provides the requested MAC address.
+- Wireshark can capture and analyse ARP communication.
+
+### Screenshot Evidence
+
+![ARP Request and Reply Analysis](screenshots/wireshark-arp-request-reply.png)
+
+### Exercise Status
+Completed — ARP Request and ARP Reply packets successfully captured and analysed using Wireshark.
+
