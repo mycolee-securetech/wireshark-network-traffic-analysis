@@ -395,3 +395,71 @@ The lease time of 600 seconds represents the duration of the IP address lease pr
 ### Exercise Status
 Completed — DHCP Request and ACK packets successfully captured and analysed using Wireshark.
 
+## Exercise 9: Advanced TCP Traffic Analysis and Security Observations
+
+### Objective
+To analyse TCP connection attempts and identify TCP connection resets using Wireshark during a controlled Nmap scan against the Metasploitable 2 lab machine.
+
+### Lab Environment
+- Kali Linux
+- Wireshark 4.6.6
+- Nmap 7.99
+- Metasploitable 2
+- Target IP: `192.168.56.104`
+- Capture interface: `eth0`
+
+### Practical Activities
+
+**1. TCP Port Scanning**
+
+I used the following command to scan three ports on the authorised lab target:
+
+`nmap -sT -p 21,22,80 192.168.56.104`
+
+Results:
+- Port 21 (FTP): Open
+- Port 22 (SSH): Open
+- Port 80 (HTTP): Open
+
+**2. TCP Three-Way Handshake Analysis**
+
+I applied the following Wireshark display filter:
+
+`tcp.flags.syn == 1`
+
+I observed SYN and SYN-ACK packets.
+
+I also used:
+
+`tcp.flags.ack == 1 && tcp.flags.syn == 0 && tcp.flags.reset == 0`
+
+This helped me examine TCP acknowledgement packets.
+
+The three stages of a TCP handshake are:
+- SYN: The client requests a connection.
+- SYN-ACK: The server responds to the request.
+- ACK: The client acknowledges the response.
+
+**3. TCP Reset (RST) Analysis**
+
+I applied this display filter:
+
+`tcp.flags.reset == 1`
+
+I selected a TCP packet and expanded the Transmission Control Protocol section. The Reset flag was set to 1.
+
+A TCP Reset packet is used to immediately reset a TCP connection. It can occur when a connection is refused or unexpectedly terminated.
+
+### Security Observations
+
+- TCP handshakes help analysts understand how devices establish network connections.
+- Repeated or unexpected connection resets may deserve further investigation.
+- Open ports reveal network services that may require security monitoring.
+- A TCP Reset does not automatically indicate an attack; analysts must examine the surrounding traffic and context.
+
+### Learning Outcomes
+
+Through this exercise, I learned how to:
+- Generate TCP traffic using Nmap.
+
+
