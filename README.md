@@ -343,3 +343,55 @@ Metasploitable 2 responded with its MAC address: `08:00:27:67:80:04`.
 ### Exercise Status
 Completed — ARP Request and ARP Reply packets successfully captured and analysed using Wireshark.
 
+## Exercise 8: DHCP Traffic Analysis
+
+### Objective
+To understand how the Dynamic Host Configuration Protocol (DHCP) automatically assigns IP addresses and network configuration to devices.
+
+### Tools Used
+- Kali Linux
+- Wireshark 4.6.6
+- NetworkManager (`nmcli`)
+- VirtualBox host-only network
+
+### Practical Steps
+1. Started a fresh packet capture on Kali Linux's `eth0` interface.
+2. Confirmed that DHCP automatic configuration was enabled.
+3. Disconnected and reconnected the `eth0` network connection to generate DHCP traffic.
+4. Applied the Wireshark display filter `dhcp` (or `bootp`).
+5. Identified the DHCP Request and DHCP ACK packets.
+6. Examined the DHCP message types and network configuration options.
+
+### Findings and Observations
+
+| Item | Observation |
+|---|---|
+| DHCP Request | Request (3) |
+| DHCP Acknowledgement | ACK (5) |
+| Assigned IP address | `192.168.56.105` |
+| DHCP Server Identifier | `192.168.56.100` |
+| Subnet Mask | `255.255.255.0` |
+| IP Address Lease Time | 600 seconds (10 minutes) |
+
+The DHCP Request showed that Kali requested network configuration from the DHCP server.
+
+The DHCP ACK showed that the server acknowledged the request and confirmed the assigned IP address.
+
+The lease time of 600 seconds represents the duration of the IP address lease provided in the captured DHCP ACK.
+
+### What I Learned
+- DHCP stands for Dynamic Host Configuration Protocol.
+- DHCP automatically provides network settings to devices.
+- DHCP Request (3) is sent by a client requesting an IP address.
+- DHCP ACK (5) is the server's acknowledgement of the request.
+- The DHCP server identifier helps identify the server providing network configuration.
+- A subnet mask helps define the network portion of an IP address.
+- A DHCP lease specifies how long an IP address assignment is valid.
+
+### Screenshot Evidence
+
+![DHCP Request and ACK Analysis](screenshots/wireshark-dhcp-request-ack-analysis.png)
+
+### Exercise Status
+Completed — DHCP Request and ACK packets successfully captured and analysed using Wireshark.
+
