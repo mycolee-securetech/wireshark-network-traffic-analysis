@@ -246,3 +246,52 @@ To understand the difference between HTTP and HTTPS, observe encrypted web traff
 ### Exercise Status
 Completed — HTTPS traffic captured and analysed, including TLS 1.3, Client Hello, Server Hello and SNI.
 
+## Exercise 6: ICMP Traffic Analysis
+
+### Objective
+To understand how ICMP is used for network connectivity testing and identify Echo Request and Echo Reply messages using Wireshark.
+
+### Tools Used
+- Kali Linux
+- Wireshark 4.6.6
+- `ping` command
+- Metasploitable 2 virtual machine
+
+### Practical Steps
+1. Started a packet capture in Wireshark.
+2. Ran `ping -c 4 192.168.56.104` from Kali Linux.
+3. Applied the display filter `icmp`.
+4. Identified Echo (ping) request and Echo (ping) reply packets.
+5. Examined the ICMP Type and Code fields.
+
+### Findings and Observations
+
+| Item | Observation |
+|---|---|
+| Destination | `192.168.56.104` (Metasploitable 2) |
+| Packets transmitted | 4 |
+| Packets received | 3 |
+| Packet loss | 25% |
+| Observed reply TTL | 64 |
+| Echo Request Type | 8 |
+| Echo Request Code | 0 |
+| Echo Reply Type | 0 |
+| Echo Reply Code | 0 |
+
+The successful Echo Replies showed that Kali Linux could communicate with Metasploitable 2. One of the four ping requests did not receive a reply during this test.
+
+### What I Learned
+- ICMP stands for Internet Control Message Protocol.
+- The `ping` command uses ICMP Echo Requests to test network connectivity.
+- Echo Replies indicate that a device responded to a request.
+- ICMP Type 8 Code 0 represents an Echo Request.
+- ICMP Type 0 Code 0 represents an Echo Reply.
+- Wireshark can capture and inspect ICMP messages.
+
+### Screenshot Evidence
+
+![ICMP Echo Request and Reply](screenshots/wireshark-icmp-echo-request-reply.png)
+
+### Exercise Status
+Completed — ICMP Echo Requests and Echo Replies captured and analysed using Wireshark.
+
