@@ -457,6 +457,8 @@ A TCP Reset packet is used to immediately reset a TCP connection. It can occur w
 - Open ports reveal network services that may require security monitoring.
 - A TCP Reset does not automatically indicate an attack; analysts must examine the surrounding traffic and context.
 
+![Advanced TCP Traffic Analysis](./screenshots/wireshark-advanced-tcp-traffic-analysis.png)
+
 ### Learning Outcomes
 
 Through this exercise, I learned how to:
